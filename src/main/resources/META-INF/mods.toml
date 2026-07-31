@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[48,)"
+license="MIT"
+issueTrackerURL="https://github.com/kennytv/kennytvs-epic-force-close-loading-screen-mod-for-fabric/issues"
+
+[[mods]]
+modId="forcecloseworldloadingscreen"
+version="${mod_version}"
+displayName="Force Close Loading Screen + Keep ResourcePack (Forge port)"
+authors="kennytv"
+description='''
+Two of kennytv's client-side mods merged and ported to Forge 1.20.2:
+- Force Close Loading Screen: force closes the level receiving and resource pack loading screen instead of waiting for your chunks to be sent.
+- Keep ResourcePack on proxied server switch: skips reloading network-wide resource packs with identical hashes when switching proxied servers.
+'''
+logoFile="assets/forcecloseloadingscreen/icon.png"
+
+[[mixins]]
+config="forcecloseloadingscreen.mixins.json"
+
+[[mixins]]
+config="keepresourcepack.mixins.json"
+
+[[dependencies.forcecloseworldloadingscreen]]
+    modId="forge"
+    mandatory=true
+    versionRange="[48,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.forcecloseworldloadingscreen]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.2,1.20.3)"
+    ordering="NONE"
+    side="CLIENT"
